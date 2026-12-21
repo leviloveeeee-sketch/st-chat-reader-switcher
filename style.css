@@ -113,6 +113,16 @@ html body.rrt-quote-on.rrt-qmode-plain #chat .mes:not([is_system="true"]):not(#_
   font-weight: 500 !important;
 }
 
+/* 样式 F：射线晕边发光（如 Superbia · 傲慢，支持染色与浓淡） */
+html body.rrt-quote-on.rrt-qmode-glow #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
+html body.rrt-quote-on.rrt-qmode-glow #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  text-shadow: 0 0 7px var(--rrt-q-glow, rgba(60, 69, 82, 0.7)) !important;
+}
+
 /* ---------- 4. 扩展菜单里的设置面板 ---------- */
 #rrt_settings_panel .rrt-box,
 #rrt_float_sheet .rrt-box {

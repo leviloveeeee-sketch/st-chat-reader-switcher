@@ -534,6 +534,7 @@ function clearBodyClasses() {
     'rrt-qmode-underline',
     'rrt-qmode-box',
     'rrt-qmode-plain',
+    'rrt-qmode-glow',
   );
 }
 
@@ -615,6 +616,7 @@ async function applyAppearance() {
       --rrt-q-bg: ${hexToRgba(qTint, (qAlpha * 0.24).toFixed(2))};
       --rrt-q-bg-soft: ${hexToRgba(qTint, (qAlpha * 0.10).toFixed(2))};
       --rrt-q-border: ${hexToRgba(qTint, (qAlpha * 0.45).toFixed(2))};
+      --rrt-q-glow: ${hexToRgba(qTint, (qAlpha * 0.85).toFixed(2))};
     }
   `;
 
