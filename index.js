@@ -113,7 +113,9 @@ const BUILTIN_QUOTES = [
 ];
 
 const DEFAULT_SETTINGS = {
-  enabled: true,
+  enablePageBg: true,
+  enableQuoteStyle: true,
+  enableTypography: true,
   showFloatingWidget: true,
   transparentMes: true,
   decorateCornerQuotes: true,
@@ -414,7 +416,7 @@ async function importFontFile(file) {
 const CORNER_QUOTE_RE = /(「[^「」\n]{1,600}」|『[^『』\n]{1,600}』)/g;
 
 function decorateTextNodes(root) {
-  if (!root || !getSettings().enabled || !getSettings().decorateCornerQuotes) return;
+  if (!root || !getSettings().enableQuoteStyle || !getSettings().decorateCornerQuotes) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (!node.nodeValue || (!node.nodeValue.includes('「') && !node.nodeValue.includes('『'))) {
@@ -466,7 +468,7 @@ function startChatObserver() {
   if (!chat) return;
   scanAllChatMessages();
   chatObserver = new MutationObserver((mutations) => {
-    if (!getSettings().enabled || !getSettings().decorateCornerQuotes) return;
+    if (!getSettings().enableQuoteStyle || !getSettings().decorateCornerQuotes) return;
     for (const m of mutations) {
       for (const node of m.addedNodes) {
         if (node.nodeType !== 1) continue;
@@ -504,7 +506,9 @@ function clearBodyClasses() {
   const cl = document.body?.classList;
   if (!cl) return;
   cl.remove(
-    'rrt-active',
+    'rrt-page-on',
+    'rrt-quote-on',
+    'rrt-typo-on',
     'rrt-transparent-mes',
     'rrt-qmode-image',
     'rrt-qmode-highlight',
@@ -521,7 +525,7 @@ async function applyAppearance() {
   let styleEl = document.getElementById(STYLE_EL_ID);
   let extraEl = document.getElementById(EXTRA_STYLE_EL_ID);
 
-  if (!s.enabled) {
+  if (!s.enablePageBg && !s.enableQuoteStyle && !s.enableTypography) {
     if (styleEl) styleEl.textContent = '';
     if (extraEl) extraEl.textContent = '';
     return;
@@ -551,7 +555,7 @@ async function applyAppearance() {
 
   let qMode = quote.mode || (quote.hlDataUrl ? 'image' : 'highlight');
   let qImgCss = 'none';
-  if (qMode === 'image' && quote.hlDataUrl) {
+  if (s.enableQuoteStyle && qMode === 'image' && quote.hlDataUrl) {
     if (s.quoteTintColorOverride || qAlpha < 0.99) {
       const tinted = await tintBrushDataUrl(quote.hlDataUrl, s.quoteTintColorOverride || null, qAlpha);
       qImgCss = `url("${tinted}")`;
@@ -576,7 +580,7 @@ async function applyAppearance() {
   }
 
   styleEl.textContent = `
-    body.rrt-active {
+    body {
       --rrt-bg: ${page.bgColor};
       --rrt-bg-img: ${bgImgCss};
       --rrt-mes-bg: transparent;
@@ -595,11 +599,19 @@ async function applyAppearance() {
     }
   `;
 
-  extraEl.textContent = page.extraCss || '';
+  extraEl.textContent = s.enablePageBg ? (page.extraCss || '') : '';
 
-  document.body.classList.add('rrt-active', `rrt-qmode-${qMode}`);
-  if (s.transparentMes) document.body.classList.add('rrt-transparent-mes');
-  if (s.decorateCornerQuotes) scanAllChatMessages();
+  if (s.enablePageBg) {
+    document.body.classList.add('rrt-page-on');
+    if (s.transparentMes) document.body.classList.add('rrt-transparent-mes');
+  }
+  if (s.enableTypography) {
+    document.body.classList.add('rrt-typo-on');
+  }
+  if (s.enableQuoteStyle) {
+    document.body.classList.add('rrt-quote-on', `rrt-qmode-${qMode}`);
+    if (s.decorateCornerQuotes) scanAllChatMessages();
+  }
 }
 
 /* ==================== 同步渲染所有面板（扩展菜单 + 悬浮小面板） ==================== */
@@ -630,7 +642,9 @@ function syncAllUI() {
     const setChk = (sel, v) => { const el = root.querySelector(sel); if (el) el.checked = Boolean(v); };
     const setTxt = (sel, v) => { const el = root.querySelector(sel); if (el) el.textContent = v; };
 
-    setChk('.rrt-in-enabled', s.enabled);
+    setChk('.rrt-in-page-on', s.enablePageBg);
+    setChk('.rrt-in-quote-on', s.enableQuoteStyle);
+    setChk('.rrt-in-typo-on', s.enableTypography);
     setChk('.rrt-in-fab', s.showFloatingWidget);
     setChk('.rrt-in-trans', s.transparentMes);
     setChk('.rrt-in-corner', s.decorateCornerQuotes);
@@ -691,8 +705,16 @@ function toggleDayNightPair() {
 }
 
 function bindControlsIn(root) {
-  root.querySelector('.rrt-in-enabled')?.addEventListener('change', (e) => {
-    getSettings().enabled = e.target.checked;
+  root.querySelector('.rrt-in-page-on')?.addEventListener('change', (e) => {
+    getSettings().enablePageBg = e.target.checked;
+    saveSettings(); syncAllUI(); applyAppearance();
+  });
+  root.querySelector('.rrt-in-quote-on')?.addEventListener('change', (e) => {
+    getSettings().enableQuoteStyle = e.target.checked;
+    saveSettings(); syncAllUI(); applyAppearance();
+  });
+  root.querySelector('.rrt-in-typo-on')?.addEventListener('change', (e) => {
+    getSettings().enableTypography = e.target.checked;
     saveSettings(); syncAllUI(); applyAppearance();
   });
   root.querySelector('.rrt-in-fab')?.addEventListener('change', (e) => {
@@ -864,7 +886,11 @@ function buildControlsHtml(isCompact) {
   return `
     <div class="rrt-box">
       <div class="rrt-row">
-        <label class="checkbox_label"><input class="rrt-in-enabled" type="checkbox" /><span>启用美化</span></label>
+        <label class="checkbox_label"><input class="rrt-in-page-on" type="checkbox" /><span>📖 书页背景</span></label>
+        <label class="checkbox_label"><input class="rrt-in-quote-on" type="checkbox" /><span>💬 说话样式</span></label>
+        <label class="checkbox_label"><input class="rrt-in-typo-on" type="checkbox" /><span>🔤 字体排版</span></label>
+      </div>
+      <div class="rrt-row">
         <label class="checkbox_label"><input class="rrt-in-trans" type="checkbox" /><span>消息框透出书页</span></label>
         ${isCompact ? '' : '<label class="checkbox_label"><input class="rrt-in-fab" type="checkbox" /><span>显示悬浮挂件</span></label>'}
         <button type="button" class="menu_button rrt-btn-dn">☀️/🌙 切日夜</button>

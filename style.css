@@ -1,13 +1,11 @@
 /* =====================================================================
-   聊天阅读美化切换器 (st-reeden-reader) v2.0.0
-   设计原则：
-   - 绝不破坏原酒馆美化（初雪/地铁站/雨天等）的顶栏、底栏、首页、头像、按钮与消息框结构
-   - 只专注管好 3 件事：1. 聊天区书页背景  2. 说话句子（引号）特殊样式  3. 字体/间距/配色
-   - 自带可开关悬浮小挂件与实时调参面板（手机触控友好）
+   聊天阅读美化切换器 (st-reeden-reader) v2.0.1
+   - 书页背景 (rrt-page-on) / 说话样式 (rrt-quote-on) / 字体排版 (rrt-typo-on) 各自独立开关
+   - 不改动原酒馆美化（初雪/地铁站/雨天等）的顶栏、底栏、首页与消息框结构
    ===================================================================== */
 
-/* ---------- 1. 聊天区书页背景 ---------- */
-html body.rrt-active #chat:not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
+/* ---------- 1. 聊天区书页背景（独立开关：rrt-page-on） ---------- */
+html body.rrt-page-on #chat:not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   background-color: var(--rrt-bg, #F2F4F6) !important;
   background-image: var(--rrt-bg-img, none) !important;
   background-size: 100% auto !important;
@@ -15,15 +13,14 @@ html body.rrt-active #chat:not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not
   background-position: top center !important;
 }
 
-/* 可选：让消息框底色透明/半透明以透出书页背景，但不改变原主题的任何宽高、边距和定位 */
-html body.rrt-active.rrt-transparent-mes #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
+html body.rrt-page-on.rrt-transparent-mes #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   background-color: var(--rrt-mes-bg, transparent) !important;
   background-image: none !important;
   box-shadow: none !important;
 }
 
-/* ---------- 2. 正文字体、字号、行距、字距、段距与文字色 ---------- */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text {
+/* ---------- 2. 正文字体、字号、行距、字距、段距与文字色（独立开关：rrt-typo-on） ---------- */
+html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text {
   font-family: var(--rrt-font-family, inherit) !important;
   font-size: var(--rrt-font-size, 15px) !important;
   line-height: var(--rrt-line-height, 1.9) !important;
@@ -31,22 +28,22 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(
   color: var(--rrt-text, inherit) !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text p {
+html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text p {
   margin-bottom: var(--rrt-para-gap, 12px) !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text p:last-child {
+html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text p:last-child {
   margin-bottom: 0 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text em,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text i {
+html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text em,
+html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text i {
   color: var(--rrt-muted, inherit) !important;
 }
 
-/* ---------- 3. 说话句子（“...” / 「...」 / 『...』）特殊样式 ---------- */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
+/* ---------- 3. 说话句子（“...” / 「...」 / 『...』）特殊样式（独立开关：rrt-quote-on） ---------- */
+html body.rrt-quote-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
+html body.rrt-quote-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
   display: inline !important;
   color: var(--rrt-q-text, #14202D) !important;
   -webkit-box-decoration-break: clone !important;
@@ -55,14 +52,14 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(
   quotes: none !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q::after {
+html body.rrt-quote-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q::before,
+html body.rrt-quote-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q::after {
   content: none !important;
 }
 
-/* 样式 A：水彩笔触图（如 Acedia 蓝晒水彩，支持实时染色） */
-html body.rrt-active.rrt-qmode-image #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
-html body.rrt-active.rrt-qmode-image #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
+/* 样式 A：水彩笔触图 */
+html body.rrt-quote-on.rrt-qmode-image #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
+html body.rrt-quote-on.rrt-qmode-image #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
   background-color: transparent !important;
   background-image: var(--rrt-q-img, none) !important;
   background-repeat: no-repeat !important;
@@ -73,8 +70,8 @@ html body.rrt-active.rrt-qmode-image #chat .mes:not([is_system="true"]):not(#_r1
 }
 
 /* 样式 B：柔雾荧光条 */
-html body.rrt-active.rrt-qmode-highlight #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
-html body.rrt-active.rrt-qmode-highlight #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
+html body.rrt-quote-on.rrt-qmode-highlight #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
+html body.rrt-quote-on.rrt-qmode-highlight #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
   background-image: none !important;
   background-color: var(--rrt-q-bg, rgba(35, 75, 122, 0.14)) !important;
   border: 0 !important;
@@ -83,8 +80,8 @@ html body.rrt-active.rrt-qmode-highlight #chat .mes:not([is_system="true"]):not(
 }
 
 /* 样式 C：句底彩铅划线 */
-html body.rrt-active.rrt-qmode-underline #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
-html body.rrt-active.rrt-qmode-underline #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
+html body.rrt-quote-on.rrt-qmode-underline #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
+html body.rrt-quote-on.rrt-qmode-underline #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
   background-color: transparent !important;
   background-image: linear-gradient(transparent 62%, var(--rrt-q-bg, rgba(35, 75, 122, 0.28)) 62%, var(--rrt-q-bg, rgba(35, 75, 122, 0.28)) 94%, transparent 94%) !important;
   border: 0 !important;
@@ -93,8 +90,8 @@ html body.rrt-active.rrt-qmode-underline #chat .mes:not([is_system="true"]):not(
 }
 
 /* 样式 D：纸笺细框 */
-html body.rrt-active.rrt-qmode-box #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
-html body.rrt-active.rrt-qmode-box #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
+html body.rrt-quote-on.rrt-qmode-box #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
+html body.rrt-quote-on.rrt-qmode-box #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
   background-image: none !important;
   background-color: var(--rrt-q-bg-soft, rgba(35, 75, 122, 0.08)) !important;
   border: 0.5px solid var(--rrt-q-border, rgba(35, 75, 122, 0.36)) !important;
@@ -102,9 +99,9 @@ html body.rrt-active.rrt-qmode-box #chat .mes:not([is_system="true"]):not(#_r1):
   padding: 0.06em 0.32em !important;
 }
 
-/* 样式 E：纯色强调（极简） */
-html body.rrt-active.rrt-qmode-plain #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
-html body.rrt-active.rrt-qmode-plain #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
+/* 样式 E：纯色强调 */
+html body.rrt-quote-on.rrt-qmode-plain #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q,
+html body.rrt-quote-on.rrt-qmode-plain #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text .rrt-q {
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
