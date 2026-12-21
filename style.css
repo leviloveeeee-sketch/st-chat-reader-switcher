@@ -1,11 +1,12 @@
 /* =====================================================================
-   Reeden 阅读器聊天美化插件 (st-reeden-reader)
-   仅作用于聊天区 (#chat)，不影响当前酒馆主题的顶栏、输入框、首页与抽屉设置页。
-   关闭开关时移除 body.rrt-active，立即恢复原酒馆主题。
+   聊天阅读美化切换器 (st-reeden-reader) v1.1.1
+   - 使用 6 重 :not(#_rN) 高优先级护盾，压过初雪/地铁站/雨天等高权重聊天框美化
+   - 采用稳健的块级全宽排版，杜绝文字被挤到侧边或被原主题竖条遮挡
+   - 仅作用于聊天区 (#chat)，不动原酒馆主题的顶栏、输入框、首页与抽屉设置页
    ===================================================================== */
 
 /* ---------- 1. 聊天区容器与纸面背景 ---------- */
-html body.rrt-active #chat:not(#_rrt1):not(#_rrt2) {
+html body.rrt-active #chat:not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   background-color: var(--rrt-bg, #F2F4F6) !important;
   background-image: var(--rrt-bg-img, none) !important;
   background-size: 100% auto !important;
@@ -15,19 +16,34 @@ html body.rrt-active #chat:not(#_rrt1):not(#_rrt2) {
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  padding: 10px 4px 24px !important;
+  padding: 10px 0 24px !important;
   color: var(--rrt-text, #1A2430) !important;
 }
 
-/* ---------- 2. 重置原酒馆美化对聊天消息框的绝对定位/装饰（保护护盾） ---------- */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) {
+html body.rrt-active #chat:not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::before,
+html body.rrt-active #chat:not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+/* ---------- 2. 强力重置原酒馆美化对聊天框的布局/边距/竖条/绝对定位 ---------- */
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   position: relative !important;
   isolation: auto !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: flex-start !important;
+  display: block !important;
+  float: none !important;
   box-sizing: border-box !important;
+  width: 100% !important;
   min-width: 0 !important;
+  max-width: 100% !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  grid-template-columns: none !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -35,103 +51,122 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   color: var(--rrt-text, #1A2430) !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_block,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mesAvatarWrapper,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .ch_name,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_bias,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipeRightBlock {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_block,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mesAvatarWrapper,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .ch_name,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_bias,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipeRightBlock {
   position: static !important;
+  float: none !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
   height: auto !important;
   min-height: 0 !important;
+  max-height: none !important;
   background: transparent !important;
+  background-image: none !important;
   border: 0 !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* 清除原酒馆主题挂在内部子元素上的伪元素装饰（如地铁站车窗、路线图等） */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_block::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_block::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mesAvatarWrapper::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mesAvatarWrapper::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .ch_name::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .ch_name::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_bias::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_bias::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipeRightBlock::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipeRightBlock::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .name_text::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mesIDDisplay::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_timer::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .tokenCounterDisplay::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipes-counter::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipe_left::after,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipe_right::after {
+/* 清除原主题挂在内部子元素上的伪元素装饰（车窗、黑竖条、路线图、角标等） */
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_block::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_block::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mesAvatarWrapper::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mesAvatarWrapper::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .avatar::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .avatar::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .ch_name::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .ch_name::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_bias::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_bias::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipeRightBlock::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipeRightBlock::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .name_text::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .name_text::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mesIDDisplay::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_timer::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .tokenCounterDisplay::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipes-counter::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipe_left::after,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipe_right::after {
   content: none !important;
   display: none !important;
   background: none !important;
+  border: 0 !important;
 }
 
-/* ---------- 3. AI 角色回复：沉浸书页流 / 轻卡片 ---------- */
-html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) {
+/* ---------- 3. AI 角色回复：全宽沉浸书页流 / 轻卡片 ---------- */
+html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 0 18px !important;
-  padding: 10px var(--rrt-pad-x, 16px) 22px !important;
+  padding: 10px var(--rrt-pad-x, 16px) 18px !important;
   background: transparent !important;
+  background-image: none !important;
   border: 0 !important;
   border-radius: 0 !important;
 }
 
-html body.rrt-active.rrt-layout-card #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) {
+html body.rrt-active.rrt-layout-card #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   width: calc(100% - 20px) !important;
   max-width: calc(100% - 20px) !important;
   margin: 10px 10px 16px !important;
-  padding: 14px var(--rrt-pad-x, 16px) 18px !important;
+  padding: 14px var(--rrt-pad-x, 16px) 16px !important;
   background: var(--rrt-card-bg, rgba(255, 255, 255, 0.72)) !important;
   border: 0.5px solid var(--rrt-border, rgba(118, 134, 154, 0.24)) !important;
   border-radius: 16px !important;
 }
 
 /* 顶部卷首装饰图（支持：每回合 / 仅首楼 / 关闭） */
-html body.rrt-active.rrt-has-title.rrt-header-all #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2)::before,
-html body.rrt-active.rrt-has-title.rrt-header-first #chat .mes[is_user="false"][mesid="0"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2)::before {
+html body.rrt-active.rrt-has-title.rrt-header-all #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::before,
+html body.rrt-active.rrt-has-title.rrt-header-first #chat .mes[is_user="false"][mesid="0"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::before {
   content: "" !important;
   display: block !important;
-  flex: 0 0 100% !important;
+  position: static !important;
   width: 100% !important;
   max-width: 440px !important;
+  height: auto !important;
   aspect-ratio: 728 / 650 !important;
   margin: 0 auto 14px !important;
+  border: 0 !important;
   border-radius: 10px !important;
+  background-color: transparent !important;
   background-image: var(--rrt-title-img) !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
-  position: static !important;
-  height: auto !important;
   pointer-events: none !important;
 }
 
-html body.rrt-active:not(.rrt-has-title) #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2)::before,
-html body.rrt-active.rrt-header-none #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2)::before,
-html body.rrt-active.rrt-header-first #chat .mes[is_user="false"]:not([mesid="0"]):not([is_system="true"]):not(#_rrt1):not(#_rrt2)::before {
+html body.rrt-active:not(.rrt-has-title) #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::before,
+html body.rrt-active.rrt-header-none #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::before,
+html body.rrt-active.rrt-header-first #chat .mes[is_user="false"]:not([mesid="0"]):not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::before {
   content: none !important;
   display: none !important;
 }
 
 /* AI 回复底部 Reeden 弧线分隔装饰 */
-html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2)::after {
+html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::after {
   content: "" !important;
   display: block !important;
-  flex: 0 0 100% !important;
   position: static !important;
   width: 100% !important;
   height: 18px !important;
-  margin-top: 14px !important;
+  margin: 14px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
   border-top: 0.5px solid var(--rrt-border, rgba(118, 134, 154, 0.24)) !important;
+  background-color: transparent !important;
   background-image: var(--rrt-arc-img, none) !important;
   background-position: center 4px !important;
   background-repeat: no-repeat !important;
@@ -139,27 +174,29 @@ html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r
   pointer-events: none !important;
 }
 
-/* ---------- 4. 头像、名称、元数据 ---------- */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mesAvatarWrapper {
-  flex: 0 0 36px !important;
-  width: 36px !important;
-  min-width: 36px !important;
-  margin: 2px 10px 0 0 !important;
-  padding: 0 !important;
+/* ---------- 4. 顶部信息行（横向排列在正文上方，绝不挤压正文宽度） ---------- */
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mesAvatarWrapper {
   display: flex !important;
-  flex-direction: column !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
   align-items: center !important;
-  gap: 2px !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
 }
 
-html body.rrt-active.rrt-hide-avatars #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mesAvatarWrapper {
+html body.rrt-active.rrt-hide-avatars #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mesAvatarWrapper {
   display: none !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .avatar {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .avatar {
   position: static !important;
-  width: 30px !important;
-  height: 30px !important;
+  flex: 0 0 26px !important;
+  width: 26px !important;
+  height: 26px !important;
   margin: 0 !important;
   padding: 0 !important;
   border-radius: 50% !important;
@@ -168,55 +205,58 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   box-shadow: none !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .avatar img {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .avatar img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   border-radius: 50% !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mesIDDisplay,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_timer,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .tokenCounterDisplay {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mesIDDisplay,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_timer,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .tokenCounterDisplay {
   position: static !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
-  font-size: 9.5px !important;
+  font-size: 10px !important;
   line-height: 1.3 !important;
   color: var(--rrt-muted, #76869A) !important;
   opacity: 0.85 !important;
   margin: 0 !important;
   padding: 0 !important;
-  text-align: center !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_block {
-  flex: 1 1 0 !important;
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_block {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
   min-width: 0 !important;
-  width: auto !important;
   max-width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .ch_name {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .ch_name {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
+  width: 100% !important;
   margin: 0 0 8px !important;
   padding: 0 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .name_text {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .name_text {
   position: static !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
   letter-spacing: 0.04em !important;
   color: var(--rrt-text, #1A2430) !important;
   text-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .timestamp {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .timestamp {
   display: inline !important;
   position: static !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
@@ -225,36 +265,47 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   opacity: 0.78 !important;
 }
 
-/* ---------- 5. 正文排版（支持字体/字号/行距/字距/段距实时调节） ---------- */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text {
+/* ---------- 5. 正文全宽书页排版（强制水平排布，防被原主题挤扁） ---------- */
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  writing-mode: horizontal-tb !important;
+  column-count: auto !important;
   font-family: var(--rrt-font-family, "Songti SC", "Noto Serif SC", "STSong", Georgia, serif) !important;
   font-size: var(--rrt-font-size, 15px) !important;
   line-height: var(--rrt-line-height, 1.9) !important;
   letter-spacing: var(--rrt-letter-spacing, 0.03em) !important;
   color: var(--rrt-text, #1A2430) !important;
-  padding: 0 !important;
-  margin: 0 !important;
   text-shadow: none !important;
-  min-width: 0 !important;
+  word-break: break-word !important;
+}
+
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text p {
+  display: block !important;
+  width: auto !important;
   max-width: 100% !important;
-}
-
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text p {
   margin: 0 0 var(--rrt-para-gap, 12px) !important;
-  text-align: justify;
+  padding: 0 !important;
+  border: 0 !important;
+  text-align: justify !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text p:last-child {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text p:last-child {
   margin-bottom: 0 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text em,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text i {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text em,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text i {
   color: var(--rrt-muted, #76869A) !important;
 }
 
-/* Reeden 引号水彩底纹高亮 */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_text q {
+/* 引号水彩底纹高亮 */
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text q {
   display: inline !important;
   color: var(--rrt-quote-text, #14202D) !important;
   background-color: var(--rrt-quote-fallback-bg, transparent) !important;
@@ -269,7 +320,7 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
 }
 
 /* ---------- 6. 思维链折叠条 ---------- */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_reasoning_details {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_reasoning_details {
   position: static !important;
   margin: 0 0 10px !important;
   padding: 0 !important;
@@ -277,7 +328,7 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   border: 0 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_reasoning_details > summary {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_reasoning_details > summary {
   position: static !important;
   height: auto !important;
   padding: 5px 10px !important;
@@ -289,7 +340,7 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   cursor: pointer;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_reasoning_details > summary > * {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_reasoning_details > summary > * {
   position: static !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -297,13 +348,13 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   height: auto !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_reasoning_details > summary::before,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_reasoning_details > summary::after {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_reasoning_details > summary::before,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_reasoning_details > summary::after {
   content: none !important;
   display: none !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_reasoning {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_reasoning {
   margin: 6px 0 0 !important;
   padding: 8px 10px !important;
   border-radius: 8px !important;
@@ -315,34 +366,35 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
 }
 
 /* ---------- 7. 用户消息：书页批注条 / 轻卡片 ---------- */
-html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) {
+html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   width: calc(100% - 28px) !important;
   max-width: calc(100% - 28px) !important;
   margin: 12px 14px 20px !important;
   padding: 11px 14px !important;
   background: var(--rrt-user-bg, rgba(35, 75, 122, 0.055)) !important;
+  background-image: none !important;
   border: 0 !important;
   border-left: 2px solid var(--rrt-accent, #234B7A) !important;
   border-radius: 4px 12px 12px 4px !important;
 }
 
-html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2)::before,
-html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2)::after {
+html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::before,
+html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6)::after {
   content: none !important;
   display: none !important;
 }
 
-html body.rrt-active.rrt-layout-card #chat .mes[is_user="true"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) {
+html body.rrt-active.rrt-layout-card #chat .mes[is_user="true"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) {
   border: 0.5px solid var(--rrt-border, rgba(118, 134, 154, 0.24)) !important;
   border-radius: 16px !important;
 }
 
-html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .name_text {
+html body.rrt-active #chat .mes[is_user="true"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .name_text {
   color: var(--rrt-accent, #234B7A) !important;
 }
 
 /* ---------- 8. 操作按钮、编辑区、左右切换 ---------- */
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_buttons {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_buttons {
   display: flex !important;
   position: static !important;
   align-items: center !important;
@@ -353,7 +405,7 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   border: 0 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_buttons > .mes_button {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_buttons > .mes_button {
   position: static !important;
   width: 24px !important;
   height: 24px !important;
@@ -367,7 +419,7 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   opacity: 0.9 !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .extraMesButtons {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .extraMesButtons {
   position: static !important;
   background: var(--rrt-edit-bg, rgba(255, 255, 255, 0.92)) !important;
   border: 0.5px solid var(--rrt-border, rgba(118, 134, 154, 0.28)) !important;
@@ -376,7 +428,7 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   gap: 4px !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .mes_edit_buttons {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_edit_buttons {
   position: static !important;
   margin: 6px 0 !important;
   padding: 4px 6px !important;
@@ -384,8 +436,8 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   background: var(--rrt-reason-bg, rgba(35, 75, 122, 0.06)) !important;
 }
 
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .edit_textarea,
-html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) textarea {
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .edit_textarea,
+html body.rrt-active #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) textarea {
   box-sizing: border-box !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -397,8 +449,8 @@ html body.rrt-active #chat .mes:not([is_system="true"]):not(#_rrt1):not(#_rrt2) 
   padding: 8px 10px !important;
 }
 
-html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipe_left,
-html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipe_right {
+html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipe_left,
+html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipe_right {
   position: static !important;
   width: auto !important;
   height: auto !important;
@@ -408,7 +460,7 @@ html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r
   opacity: 0.85 !important;
 }
 
-html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_rrt1):not(#_rrt2) .swipes-counter {
+html body.rrt-active #chat .mes[is_user="false"]:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .swipes-counter {
   position: static !important;
   transform: none !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
