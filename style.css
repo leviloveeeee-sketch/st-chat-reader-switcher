@@ -19,13 +19,12 @@ html body.rrt-page-on.rrt-transparent-mes #chat .mes:not([is_system="true"]):not
   box-shadow: none !important;
 }
 
-/* ---------- 2. 正文字体、字号、行距、字距、段距与文字色（独立开关：rrt-typo-on） ---------- */
+/* ---------- 2. 正文字体、字号、行距、字距、段距（不强行覆盖原主题文字色） ---------- */
 html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text {
   font-family: var(--rrt-font-family, inherit) !important;
   font-size: var(--rrt-font-size, 15px) !important;
   line-height: var(--rrt-line-height, 1.9) !important;
   letter-spacing: var(--rrt-letter-spacing, 0.03em) !important;
-  color: var(--rrt-text, inherit) !important;
 }
 
 html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text p {
@@ -36,9 +35,14 @@ html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not
   margin-bottom: 0 !important;
 }
 
-html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text em,
-html body.rrt-typo-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text i {
-  color: var(--rrt-muted, inherit) !important;
+/* 仅当开启「书页背景」或用户手动指定了正文字色时，才应用正文字色，避免关掉书页背景后字色发灰 */
+html body.rrt-text-color-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text {
+  color: var(--rrt-text) !important;
+}
+
+html body.rrt-page-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text em,
+html body.rrt-page-on #chat .mes:not([is_system="true"]):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5):not(#_r6) .mes_text i {
+  color: var(--rrt-muted) !important;
 }
 
 /* ---------- 3. 说话句子（“...” / 「...」 / 『...』）特殊样式（独立开关：rrt-quote-on） ---------- */

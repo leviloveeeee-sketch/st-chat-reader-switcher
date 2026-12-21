@@ -140,6 +140,8 @@ const loadedFontIds = new Set();
 const tintCache = new Map();
 let chatObserver = null;
 let isInitialized = false;
+let fallbackSettings = null;
+const LS_SETTINGS_KEY = `${EXT_ID}_settings_v2`;
 
 function getContextSafe() {
   try {
@@ -155,14 +157,30 @@ function getSettings() {
     if (!ctx.extensionSettings[EXT_ID] || typeof ctx.extensionSettings[EXT_ID] !== 'object') {
       ctx.extensionSettings[EXT_ID] = { ...DEFAULT_SETTINGS };
     } else {
-      ctx.extensionSettings[EXT_ID] = { ...DEFAULT_SETTINGS, ...ctx.extensionSettings[EXT_ID] };
+      for (const [k, v] of Object.entries(DEFAULT_SETTINGS)) {
+        if (ctx.extensionSettings[EXT_ID][k] === undefined) {
+          ctx.extensionSettings[EXT_ID][k] = v;
+        }
+      }
     }
     return ctx.extensionSettings[EXT_ID];
   }
-  return { ...DEFAULT_SETTINGS };
+  if (!fallbackSettings) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS_SETTINGS_KEY) || 'null');
+      fallbackSettings = { ...DEFAULT_SETTINGS, ...(saved && typeof saved === 'object' ? saved : {}) };
+    } catch {
+      fallbackSettings = { ...DEFAULT_SETTINGS };
+    }
+  }
+  return fallbackSettings;
 }
 
 function saveSettings() {
+  const s = getSettings();
+  try {
+    localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(s));
+  } catch {}
   getContextSafe()?.saveSettingsDebounced?.();
 }
 
@@ -509,6 +527,7 @@ function clearBodyClasses() {
     'rrt-page-on',
     'rrt-quote-on',
     'rrt-typo-on',
+    'rrt-text-color-on',
     'rrt-transparent-mes',
     'rrt-qmode-image',
     'rrt-qmode-highlight',
@@ -604,6 +623,9 @@ async function applyAppearance() {
   if (s.enablePageBg) {
     document.body.classList.add('rrt-page-on');
     if (s.transparentMes) document.body.classList.add('rrt-transparent-mes');
+  }
+  if (s.enablePageBg || s.textColorOverride) {
+    document.body.classList.add('rrt-text-color-on');
   }
   if (s.enableTypography) {
     document.body.classList.add('rrt-typo-on');
