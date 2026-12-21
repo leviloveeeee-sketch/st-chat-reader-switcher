@@ -1,0 +1,13 @@
+{
+  "display_name": "聊天阅读美化切换器",
+  "loading_order": 95,
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Custom Reader Theme Switcher",
+  "version": "1.1.0",
+  "auto_update": false,
+  "hooks": {
+    "disable": "onDisable",
+    "clean": "onClean"
+  }
+}
